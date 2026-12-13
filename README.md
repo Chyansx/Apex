@@ -86,13 +86,13 @@ The official site of Ntarstudio — and the index to three projects.
 
 > 三个项目统一按项目名的拉丁字母升序排列，不按状态分组；新增项目插入对应位置，不追加到表尾。与官网 `PROJECTS` 数组、[ntars 主页](https://github.com/ntars/ntars) 三处同源，状态口径见 3.2。
 
-#### 空谷 Ondra · 正式版 1.0.0
+#### 空谷 Ondra · 正式版 1.0.3
 
 | | |
 |---|---|
 | 是什么 | 全插件式桌面 AI 陪伴体：界面只读插件投影，情绪、记忆、上下文是三个核心机制，数据全留本机 |
 | 技术 | Flutter（桌面与 Web）· Cordis 4.1.0（插件框架）· dsh 内核（Node） |
-| 版本 | 正式版 `1.0.0`（tag `v1.0.0`） |
+| 版本 | 正式版 `1.0.3`（tag `1.0.3`） |
 | 平台 | macOS / Windows / Android 正式版安装包在 Release 页；Web 可构建；iOS / OHOS 仅有工程 |
 | 许可 | MIT |
 | 入口 | <https://ai.ntars.cn/> |
@@ -102,13 +102,13 @@ The official site of Ntarstudio — and the index to three projects.
 
 **为什么值得看**：它把「陪伴」拆成可分别工程化的机制，启动时序与插件装配口径以《Ondra-引擎开发手册》为准；界面与插件之间只有投影一层，页面不持有插件内部状态。
 
-#### 行简 Serica · M8，四目标可编译
+#### 行简 Serica · `1.0.0`，M9 自举达标
 
 | | |
 |---|---|
 | 是什么 | 面向多端同步应用的编程语言：全中文表达，源码扩展名 `.serica`，命令行入口 `serica`，产物是原生可执行文件 |
 | 技术 | Go（种子编译器 stage0）· 自举路线 · LLVM IR / Rust / C / Go 四目标 |
-| 版本 | 规格 v3.1 冻结；M8 四目标已接通：一致性 199/199、标准库 45/45、四目标 180/180、内置名 140/140、示例 10/10；gate 当前 1 项失败（Python 前端） |
+| 版本 | `1.0.0`（M9，自举三判据全部达标）；四目标接通，`go run ./seed gate` 六项全绿 |
 | 规模 | `seed/` 当前 40562 行 Go（36 个 `func Test`），另 596 行 C 运行时模板；自举未开始 |
 | 许可 | MIT |
 | 平台 | 已验证 macOS arm64，其余平台未验 |
@@ -124,7 +124,7 @@ The official site of Ntarstudio — and the index to three projects.
 |---|---|
 | 是什么 | 本地离线的中华文化术数文献库，22 项功能从零演算，不查表、不联网 |
 | 技术 | JavaScript（零依赖）· PWA · 微信小程序 · uni-app |
-| 版本 | 5.0.0 |
+| 版本 | 1.1.0 |
 | 许可 | MIT |
 | 入口 | <https://x.ntars.cn/> |
 | 仓库 | <https://github.com/ntars/Xael> |
@@ -139,9 +139,9 @@ The official site of Ntarstudio — and the index to three projects.
 
 | 项目 | 状态 | 含义 |
 |---|---|---|
-| Ondra | 已发布正式版 | `1.0.0`（tag `v1.0.0`）：macOS / Windows / Android 安装包在 Release 页，Web 可构建 |
-| Xael | 产品已上线 | 有正式版本（`5.0.0`），可下载可用 |
-| 行简 Serica | M8 | 四目标可编译；一致性 199/199、标准库 45/45、示例 10/10；gate 当前 1 项失败，无发行版 |
+| Ondra | 已发布正式版 | `1.0.3`（tag `1.0.3`）：macOS / Windows / Android 安装包在 Release 页，Web 可构建 |
+| Xael | 产品已上线 | 有正式版本（`1.1.0`），可下载可用 |
+| 行简 Serica | 1.0.0（M9） | 四目标可编译、自举三判据达标；`gate` 六项全绿；正式版已发布 |
 
 ---
 

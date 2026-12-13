@@ -88,7 +88,7 @@ The homepage's "星玖工作室出品" section shows three projects in a single 
 |---|---|
 | What it is | A plugin-first desktop AI companion: the interface reads only plugin projections; emotion, memory and context are the three core mechanisms; all data stays on the local machine |
 | Stack | Flutter (desktop and web) · Cordis 4.1.0 (plugin framework) · dsh kernel (Node) |
-| Version | Stable `1.0.0` (tag `v1.0.0`) |
+| Version | Stable `1.0.3` (tag `1.0.3`) |
 | Platforms | macOS / Windows / Android installers are listed on the Release page; web builds; iOS / OHOS have generated projects only |
 | License | MIT |
 | Entry | <https://ai.ntars.cn/> |
@@ -98,13 +98,13 @@ Three core mechanisms: emotion (a state variable with inertia), memory (an eleve
 
 **Why it is worth a look**: it breaks companionship into mechanisms that can be engineered separately, and the boot-order and plugin-assembly rules follow the Ondra development manual. Only one projection layer sits between the interface and the plugins, so pages never hold plugin internals.
 
-#### Serica (行简) · M8, four targets compile
+#### Serica · 1.0.0, M9 self-hosting met
 
 | | |
 |---|---|
 | What it is | A programming language for multi-device sync applications: Chinese throughout, `.serica` sources, the `serica` command, native executables as output |
 | Stack | Go (seed compiler stage0) · self-hosting path · LLVM IR / Rust / C / Go emitters |
-| Version | Specification v3.1 is frozen; M8 connects all four targets: conformance 199/199, stdlib 45/45, four-target 180/180, builtins 140/140, examples 10/10; gate currently has 1 failure (Python front end) |
+| Version | `1.0.0` (M9, all three self-hosting criteria met); all four targets connected; `go run ./seed gate` all six gates PASS |
 | Scope | 1,928 seed lines against a 5,000-line cap, with per-line attribution; the seed directory is deleted after self-hosting |
 | License | MIT |
 | Platform | Verified on macOS arm64 only |
@@ -120,7 +120,7 @@ The seed compiler connects three IR layers to four emitter targets (LLVM IR / Ru
 |---|---|
 | What it is | A local, offline corpus of Chinese calendrics and mantic literature: 22 features computed from first principles, with no lookup tables and no network |
 | Stack | JavaScript (zero dependencies) · PWA · WeChat Mini Program · uni-app |
-| Version | `5.0.0` |
+| Version | `1.1.0` |
 | License | MIT |
 | Entry | <https://x.ntars.cn/> |
 | Repository | <https://github.com/ntars/Xael> |
@@ -134,9 +134,9 @@ It covers Four Pillars, Zi Wei Dou Shu, Qi Men Dun Jia, Da Liu Ren, Liu Yao, Mei
 **Site status and product status are not equivalent**: a running site does not mean installable software, and running software does not mean the site is up.
 
 |---|---|---|
-| Ondra | Stable release | `1.0.0` (tag `v1.0.0`): macOS / Windows / Android installers are listed on the Release page; web builds |
-| Xael | Live | A stable version (`5.0.0`) exists and is usable |
-| Serica | M8 | Four targets compile; conformance 199/199, stdlib 45/45, examples 10/10; gate currently has 1 failure; no release |
+| Ondra | Stable release | `1.0.3` (tag `1.0.3`): macOS / Windows / Android installers are listed on the Release page; web builds |
+| Xael | Live | A stable version (`1.1.0`) exists and is usable |
+| Serica | 1.0.0 (M9) | Four targets compile; self-hosting criteria met; six gates PASS; stable release published |
 
 ---
 
