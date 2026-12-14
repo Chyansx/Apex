@@ -1,0 +1,24 @@
+{
+  "name": "taycho-os-portfolio",
+  "version": "1.1.0",
+  "description": "A personal desktop for ntars and Ntarstudio",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "guide": "node scripts/design-guide.mjs",
+    "preview": "node scripts/preview.mjs",
+    "dev": "node scripts/preview.mjs --watch",
+    "check": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "refresh": "node scripts/refresh.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.4",
+    "playwright": "1.59.1",
+    "typescript": "5.9.3"
+  }
+}

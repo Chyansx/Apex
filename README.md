@@ -2,6 +2,30 @@
 
 # Apex
 
+## Taycho OS 1.1
+
+星玖工作室的官网首页。点「玖」查看白玖玄（[@ntars](https://github.com/ntars)）的 GitHub 资料、仓库与贡献日历。点「展开项目」浏览 16 项作品，或通过「作品漫游」体验三个精选项目。
+
+| 精选项目 | 可以在首页体验 | 公开入口 |
+| --- | --- | --- |
+| 空谷 Ondra | 在预设对话里选择一条记忆 | [官网](https://ai.ntars.cn/) · [项目](https://github.com/ntars/Ondra) |
+| 行简 Serica | 对照中文程序与四种目标代码 | [项目](https://github.com/ntars/Serica) |
+| 玄玖灵犀 Xael | 选择日期、查看农历 | [官网](https://x.ntars.cn/) · [项目](https://github.com/ntars/Xael) |
+
+示例在浏览器内运行。GitHub 数据取自 2026-12-14 的公开快照，包含 18 个仓库。个人介绍仓库与一个派生仓库只在 GitHub 页展示。网页不调用外部模型、编译器或 GitHub API，显示偏好与收藏保存在浏览器本地。
+
+### 预览与维护
+
+- 直接打开根目录的 `index.html`，或在仓库根目录运行 `python -m http.server 8000 --bind 127.0.0.1`，访问 <http://127.0.0.1:8000/>。部署只需提供该 HTML，保留原有域名验证文件。请勿让托管平台重写内联脚本，否则会破坏 CSP 摘要。
+- 维护源码在 [taycho/](./taycho/README.md)。在该目录使用 Node.js 24 与 pnpm 11.25.0，依次运行 `pnpm install --frozen-lockfile`、`pnpm check`、`pnpm test`、`pnpm build`。把 `dist/index.html` 复制到仓库根目录，再运行 `node scripts/check-page.mjs ../index.html`。浏览器回归和公开资料更新步骤见维护说明。
+- 新首页使用原生浏览器 API，山景按真实高程绘制。旧版的静态资源、`manifest.json` 和 `sw.js` 仍保留。新首页不注册 Service Worker。上线前请用访问过旧站的浏览器复核缓存更新。
+- 网站代码适用 [MIT](./LICENSE)。有关字体、地形、标识与构建工具，请参阅 [第三方声明](./THIRD-PARTY.md) 和 [来源说明](./taycho/SOURCES.md)。
+
+<details>
+<summary>旧版官网说明存档（含原项目索引、版本和部署方式）</summary>
+
+以下记录对应替换前的官网。新版的运行方式、项目数量与数据来源以上文为准。
+
 **星玖工作室（Ntarstudio）的官网，以及三个项目的总索引。**
 
 The official site of Ntarstudio — and the index to three projects.
@@ -510,3 +534,5 @@ Ntarstudio（星玖工作室）· <https://www.ntars.cn/>
 - 第三方组件与商标声明：[`THIRD-PARTY.md`](./THIRD-PARTY.md)
 - MIT 全文：[`LICENSE`](./LICENSE)
 - 英文版：[`README_EN.md`](./README_EN.md)
+
+</details>

@@ -1,0 +1,40 @@
+:root {
+  --observation-hint: #071426aa;
+  --snow-sky: linear-gradient(170deg,#174581,#91bedb 42%,#e3effb 55%,#6088b2 70%,#1e426a);
+}
+.observing #root > :not(.wallpaper) { visibility: hidden !important; }
+.observing #root .tooltip { visibility: hidden !important; }
+.observation {
+  position: fixed; inset: 0; width: 100%; height: 100dvh; max-height: none; max-width: none;
+  padding: 0; margin: 0; background: none; border: 0; color: white; touch-action: pinch-zoom;
+}
+.observation::backdrop { background: transparent; }
+.observation span {
+  display: block; position: absolute; bottom: calc(24px + env(safe-area-inset-bottom));
+  left: 50%; transform: translateX(-50%); background: var(--observation-hint); color: var(--white); border-radius: 22px;
+  padding: 9px 17px; font-size: 13px; white-space: nowrap; user-select: none;
+}
+.wallpaper canvas { opacity: 0; }
+[data-wall="snow"] .wallpaper { background: var(--snow-sky); }
+@media (prefers-reduced-motion: reduce) {
+  :root { --reveal: none; --ease: 0s; --fast: 0s; }
+}
+:root[data-motion="reduce"] *, :root[data-motion="reduce"] ::before, :root[data-motion="reduce"] ::after {
+  animation: none !important; transition: none !important; scroll-behavior: auto !important;
+}
+:root[data-motion="reduce"] dialog::backdrop { animation: none; }
+:root[data-motion="reduce"] :is(.dock .app-icon,.profile-widget,.shortcuts button,.app-tray .app-icon,
+  .stack-toggle,.stack-cover .project-icon,.featured-item,.featured-item > svg,.bar-tour svg:last-child) { transform: none !important; }
+:root[data-motion="reduce"] #desktop-projects .project-icon { translate: none; scale: none; }
+:root[data-motion="reduce"] :is(#desktop-projects,.dock) button:hover { background: var(--shortcut-glow); }
+@media (forced-colors: active) {
+  .desktop-clock time { color: CanvasText; filter: none; }
+  .widget, .floating, .window, .dock, .shortcuts button, .stack-toggle { background: Canvas; border: 1px solid ButtonText; }
+  .lights button::before { display: none; }
+  .lights svg { opacity: 1; }
+  .toggle-glyph i::before, .setting-row i::before { background: ButtonText; }
+  .toggle-glyph i, .setting-row i { border: 1px solid ButtonText; }
+  .app-icon, .project-icon, .blue-folder, .paper { forced-color-adjust: none; }
+  :focus-visible, [aria-pressed="true"], [aria-selected="true"] { outline: 2px solid Highlight !important; }
+  .cells i, .levels i { forced-color-adjust: none; }
+}

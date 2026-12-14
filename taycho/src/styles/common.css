@@ -1,0 +1,47 @@
+:root {
+  --scroll-track: #8594ab66 transparent;
+  --segment-shadow: 0 1px 4px #12224315;
+}
+.app-body {
+  --gutter: clamp(18px, 3cqi, 34px);
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-track);
+}
+.app-body * { scrollbar-width: thin; scrollbar-color: var(--scroll-track); }
+.app-body :focus-visible, #panels :focus-visible { outline-width: 2px; outline-offset: -2px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  font-size: 13px; font-weight: 510; min-height: 36px; padding: 8px 14px;
+  border-radius: 10px; gap: 7px; color: var(--ink); background: var(--card);
+  border: 1px solid var(--line); transition: background var(--fast),color var(--fast);
+}
+a.btn:hover { text-decoration: none; }
+.btn:hover { background: var(--tint); color: var(--accent); }
+.btn.primary { background: var(--ink); border-color: transparent; color: var(--card); }
+.btn.primary:hover { background: var(--accent); color: var(--card); }
+.btn.primary:focus-visible { outline-color: var(--card); outline-offset: -4px; }
+.segmented { display: inline-flex; align-items: stretch; flex-shrink: 0; padding: 3px; background: var(--hover); border-radius: 10px; gap: 2px; }
+.segmented button {
+  min-width: 31px; min-height: 29px; font-size: 13px; gap: 5px; padding-inline: 7px;
+  border-radius: 7px; font-weight: 480; color: var(--muted); white-space: nowrap; transition: background var(--fast);
+}
+.segmented button:hover { color: var(--ink); }
+.segmented button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: var(--segment-shadow); }
+.search-field {
+  display: flex; align-items: center; gap: 8px; padding: 6px 10px; min-height: 35px;
+  background: var(--hover); border-radius: 10px; color: var(--muted); font-size: 13px;
+}
+.search-field input { flex: 1; min-width: 0; width: 100%; color: var(--ink); padding: 0; border: 0; outline: none; background: none; }
+.search-field input::placeholder { color: var(--muted); opacity: .93; }
+.search-field:focus-within { box-shadow: 0 0 0 2px var(--accent); background: var(--card); }
+.tag-list { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.tag-list > span { display: inline-flex; color: var(--muted); font-size: 12px; font-weight: 490; padding: 4px 9px; border-radius: 6px; background: var(--hover); }
+.empty { grid-column: 1/-1; text-align: center; margin: 12% auto 8%; max-width: 430px; color: var(--muted); }
+.empty > svg { display: inline-block; opacity: .65; }
+.empty h3 { font: 620 20px/1.5 var(--serif); color: var(--ink); margin: 9px 0; }
+.empty p { font-size: 14px; margin-bottom: 18px; }
+@media (pointer:coarse) {
+  .btn, .segmented button, .search-field { min-height: 44px; min-width: 44px; }
+  .search-field input { font-size: 16px; }
+}

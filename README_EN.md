@@ -2,6 +2,30 @@
 
 # Apex
 
+## Taycho OS 1.1
+
+This is the Ntarstudio homepage. Select the 玖 profile card for [@ntars](https://github.com/ntars), repositories and contributions. Expand the desktop project list to browse 16 projects, or open the guided tour for three featured examples.
+
+| Featured project | In-browser example | Links |
+| --- | --- | --- |
+| Ondra | Choose a memory in a scripted conversation | [Website](https://ai.ntars.cn/) · [Repository](https://github.com/ntars/Ondra) |
+| Serica | Compare a Chinese program with four target languages | [Repository](https://github.com/ntars/Serica) |
+| Xael | Select a date and view the lunar calendar | [Website](https://x.ntars.cn/) · [Repository](https://github.com/ntars/Xael) |
+
+The public GitHub snapshot dated 2026-12-14 covers 18 repositories. The profile repository and one fork appear only in the GitHub view. The examples run locally without contacting an AI model, a compiler or the GitHub API. The browser stores preferences and bookmarks locally.
+
+### Preview and maintenance
+
+- Open `index.html` directly or run `python -m http.server 8000 --bind 127.0.0.1` at the repository root and visit <http://127.0.0.1:8000/>. Serve the single HTML file and retain existing domain verification files. Preserve the inline script bytes so the CSP hash stays valid.
+- [Development sources](./taycho/README.md) live in `taycho/`. From there, use Node.js 24 and pnpm 11.25.0 to run `pnpm install --frozen-lockfile`, `pnpm check`, `pnpm test` and `pnpm build`. Copy `dist/index.html` to the repository root, then run `node scripts/check-page.mjs ../index.html`.
+- The homepage uses native browser APIs and renders the landscape from elevation data. Previous assets, `manifest.json` and `sw.js` remain in the repository. The homepage does not register a service worker. Check the upgrade path in a browser with the previous site cached before deployment.
+- Website code follows the [MIT license](./LICENSE). See [third-party notices](./THIRD-PARTY.md) and [sources](./taycho/SOURCES.md) for fonts, elevation data, brand marks and development tools.
+
+<details>
+<summary>Previous homepage documentation and project index</summary>
+
+The following notes describe the earlier homepage. Use the instructions and project counts above for the current version.
+
 **The official site of Ntarstudio — and the index to three projects.**
 
 > **This repository has two roles**: it is the source of the studio's homepage (one HTML file, one stylesheet, a handful of plain scripts), and it is **the index to three projects**. This document focuses on the latter: what each project is, how far it has got, and where to look. The site's own implementation is compressed into Chapter 5 and deliberately kept short.
@@ -502,3 +526,5 @@ Ntarstudio · <https://www.ntars.cn/>
 - Third-party components and asset disclosure: [`THIRD-PARTY.md`](./THIRD-PARTY.md)
 - MIT full text: [`LICENSE`](./LICENSE)
 - Chinese version: [`README.md`](./README.md)
+
+</details>

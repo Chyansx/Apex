@@ -1,0 +1,72 @@
+/* A narrow perimeter picks up light. Contents and input geometry never warp. */
+:root {
+  --glass-edge: linear-gradient(120deg, #fffc, #ffffff1a 30%, #fff4 53%, #fff1 76%, #fffa);
+  --glass-glint: #ffffffee;
+  --glass-mask: linear-gradient(var(--white) 0 0);
+  --glass-reflection: #ffffff2b;
+}
+:root[data-theme="dark"] {
+  --glass-edge: linear-gradient(120deg, #ffffff87, #ffffff12 28%, #fff2 55%, #fff1 81%, #ffffff7d);
+  --glass-reflection: #ffffff17;
+}
+:root[data-material="glass"] :is(.dock,.stack-toggle)::before,
+:root[data-material="glass"] :is(.dock,.stack-toggle)::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+}
+:root[data-material="glass"] :is(.dock,.stack-toggle)::before {
+  background: radial-gradient(ellipse 95px 90px at var(--shine, -150px) 0%,var(--glass-reflection),transparent);
+  opacity: 0; transition: opacity .22s ease-out;
+}
+:root[data-material="glass"] :is(.dock,.stack-toggle)[data-tracking]::before { opacity: 1; }
+@supports (mask-composite:exclude) or (-webkit-mask-composite:xor) {
+  :root[data-material="glass"] :is(.dock,.stack-toggle)::after {
+    padding: 1px;
+    background: radial-gradient(ellipse 96px 88px at var(--shine,-150px) 0%,var(--glass-glint),transparent),var(--glass-edge);
+    -webkit-mask: var(--glass-mask) content-box,var(--glass-mask);
+    -webkit-mask-composite: xor;
+    mask: var(--glass-mask) content-box,var(--glass-mask);
+    mask-composite: exclude;
+  }
+}
+:root[data-material="solid"] {
+  --glass-blur: none;
+  --paper-blur: none;
+  --dock-glass: var(--pane);
+  --bar-glass: #19365b;
+  --stack-fill: #1f3551;
+  --panel: var(--card);
+  --frost: var(--pane);
+  --vellum: var(--card);
+  --rim: inset 0 0 0 1px var(--line);
+  --dock-divider: var(--muted);
+  --tooltip-ink: #12213b;
+  --indicator-shadow: none;
+  --toast-ink: #142338;
+  --observation-hint: #182d4a;
+}
+:root[data-material="solid"] .dock button > i { background: var(--ink); }
+:root[data-contrast="more"] {
+  --ink: #07172e;
+  --muted: #23354d;
+  --accent: #054da9;
+  --line: #637287;
+  --hover: #dce9fa;
+  --switch-off: #535e6f;
+  --caption-plate: #13223a;
+}
+:root[data-contrast="more"][data-theme="dark"] {
+  --ink: var(--white);
+  --muted: #e4ecf9;
+  --accent: #b8daff;
+  --line: #a0afc6;
+  --hover: #364a68;
+}
+[data-contrast="more"] :is(.widget,.floating,.window,.dock,.stack-toggle) { outline: 1px solid var(--line); }
+[data-contrast="more"] .desktop-clock {
+  background: var(--bar-glass); text-shadow: none;
+}
+[data-contrast="more"] .desktop-clock time { color: var(--white); background: none; filter: none; }
+[data-contrast="more"] .desktop-clock span { padding-inline: 6px; }
+[data-contrast="more"] :is(.project-caption,.shortcuts button > span:last-child) {
+  background: var(--caption-plate); box-shadow: 0 0 0 3px var(--caption-plate); border-radius: 4px; text-shadow: none;
+}

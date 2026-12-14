@@ -1,6 +1,35 @@
 Apex（星玖工作室 Ntarstudio 官网主页）
 Copyright (c) 2024–2026 星玖工作室 Ntarstudio
 
+## Taycho OS 首页 · 2026-12-14
+
+网站代码沿用仓库根目录的 [MIT 许可](./LICENSE)。随页面分发的字体保留原许可，品牌标识权利归各自权利人。请在再分发时保留原有署名、字体许可及高程来源。详细来源见 [taycho/SOURCES.md](./taycho/SOURCES.md)。
+
+### 首页实际分发的资源
+
+根目录 `index.html` 由 `taycho/` 构建。浏览器直接运行打包后的本站脚本，无需加载第三方运行时库或 CDN。四套字体以 WOFF2 内嵌，均使用 SIL Open Font License 1.1。版权及完整许可保存在 [taycho/fonts/](./taycho/fonts/) 和 HTML 注释中。
+
+| 资源 | 权利人或来源 | 分发形式与修改 |
+| --- | --- | --- |
+| [Figtree](https://github.com/erikdkennedy/figtree) | The Figtree Project Authors © 2022 | Fontsource 5.3.1 的拉丁可变字体，未改动字形 |
+| [Newsreader](https://github.com/productiontype/Newsreader) | The Newsreader Project Authors © 2020 | Fontsource 5.3.1 的拉丁可变字体，未改动字形 |
+| [Noto Sans SC](https://fonts.google.com/noto/specimen/Noto+Sans+SC) | Adobe © 2014–2021 | 按网站文字提取子集并转为 WOFF2 |
+| [Noto Serif SC](https://fonts.google.com/noto/specimen/Noto+Serif+SC) | Google Inc. © 2012 | 按网站文字提取子集并转为 WOFF2 |
+| [Mapzen Skadi](https://registry.opendata.aws/terrain-tiles/) | Mapzen contributors，USGS 3DEP 美国公有领域高程资料 | 对怀俄明州部分区域重采样，保存于 `taycho/src/content/teton.dem`，页面「关于 Taycho OS」保留署名 |
+| 项目标识 | 空谷、玄玖灵犀、星玖工作室、Desop、Webroit 各自权利人 | 按公开标识换算轮廓或重绘，见 `taycho/src/project-icons.ts`。仅用于辨识对应项目，不授予商标许可 |
+
+### 开发工具
+
+- [esbuild 0.27.4](https://github.com/evanw/esbuild)，Evan Wallace，MIT。用于构建。平台二进制包由锁文件固定。
+- [TypeScript 5.9.3](https://github.com/microsoft/TypeScript) 与 [Playwright 1.59.1](https://github.com/microsoft/playwright)（含 playwright-core），Microsoft，Apache-2.0。分别用于类型检查和浏览器测试。
+- [fsevents 2.3.2](https://github.com/fsevents/fsevents)，FSEvents contributors，MIT。由 Playwright 声明为 macOS 可选依赖。
+
+上述工具通过 `taycho/package.json` 和 `taycho/pnpm-lock.yaml` 安装，不随仓库分发开发工具本体。
+
+## 旧版页面与保留文件的版权记录
+
+以下记录原样保留，涉及旧版首页的使用方式、依赖和缓存策略仅适用于替换前的页面。保留文件的许可、署名与商标条款继续有效。
+
 本文件是本仓库的版权与第三方组件声明。它回答三个问题：本项目自身归谁、用了别人的什么、
 再分发时必须保留什么。修改或再分发前请先读本文件与仓库根 LICENSE。
 

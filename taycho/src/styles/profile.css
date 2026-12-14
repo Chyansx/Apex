@@ -1,0 +1,68 @@
+.letter, .address, .about-system {
+  --avatar: 65px;
+  max-width: 720px; margin-inline: auto; padding: clamp(24px, 5.75cqi, 48px) clamp(20px, 6.5cqi, 54px);
+}
+.win-about .app-body { background: var(--card); }
+.letter-heading { display: flex; align-items: center; gap: 18px; }
+.letter-heading h2 { font: 625 28px/1.5 var(--serif); letter-spacing: .05em; }
+.letter-heading h2 i { font-weight: 400; color: var(--muted); font-size: .83em; letter-spacing: 0; }
+.letter-heading p { color: var(--muted); font-size: 13px; }
+.letter-text { padding: 24px 0 18px; line-height: 1.94; font-size: 15px; letter-spacing: .02em; }
+.letter-text p + p { margin-top: 13px; }
+.letter-projects { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+.letter-projects button {
+  --icon: 32px; flex-direction: column; justify-content: flex-start; align-items: flex-start;
+  padding: 14px 17px 18px; gap: 10px; background: var(--pane); border-radius: 14px;
+  position: relative; text-align: left; font-size: 15px; font-weight: 575;
+}
+.letter-projects button:hover { background: var(--tint); }
+.letter-projects button > svg { position: absolute; right: 12px; top: 23px; color: var(--muted); }
+.letter-projects small { display: block; color: var(--muted); font-size: 12px; font-weight: 440; margin-top: 4px; }
+.letter footer {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 17px; justify-content: space-between;
+  border-top: 1px solid var(--line); padding-top: 21px; margin-top: 30px;
+}
+.letter footer > span { font: 550 16px/1.6 var(--serif); letter-spacing: .04em; }
+.address .letter-heading a { margin-left: auto; }
+.address h3 { margin: 28px 0 10px; font-size: 14px; font-weight: 580; }
+.contact-lines { border-radius: 14px; padding: 0 10px 0 18px; background: var(--card); }
+.contact-lines > div, .about-system dl > div { display: flex; align-items: center; gap: 12px; }
+.contact-lines > div { padding-block: 4px; }
+.contact-lines > div + div, .about-system dl > div + div { border-top: 1px solid var(--line); }
+.contact-lines dt { flex: 0 0 20%; color: var(--muted); font-size: 13px; }
+.contact-lines dd { font-size: 16px; font-weight: 475; overflow-wrap: anywhere; user-select: all; }
+.contact-lines dd:last-child { margin-left: auto; }
+.contact-lines a { color: var(--ink); }
+.contact-lines button { width: 44px; height: 44px; border-radius: 11px; color: var(--muted); }
+.contact-lines button:hover { color: var(--accent); background: var(--hover); }
+.channels { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
+.channels .btn { padding-inline: 7px; min-height: 42px; }
+.about-system { max-width: 600px; text-align: center; }
+.about-system h2 { font-size: clamp(43px, 10.8cqi, 56px); margin-block: 7px; }
+.about-system :is(p,dt) { font-size: 13px; color: var(--muted); }
+.about-system .actions { justify-content: center; margin: 14px auto 19px; }
+.about-system dl > div { justify-content: space-between; padding-block: 10px; font-size: 14px; text-align: right; }
+.about-system dt { text-align: left; }
+.about-system small { display: block; font-size: 12px; color: var(--muted); }
+.about-system .credit { font-size: 11px; line-height: 1.5; margin-top: 9px; }
+.about-system a { display: inline-flex; align-items: center; gap: 6px; }
+@container app (max-width: 520px) {
+  .letter, .address { --avatar: 49px; }
+  .letter-heading { gap: 12px; }
+  .letter-heading h2 { font-size: 23px; }
+  .letter-projects { grid-template-columns: 1fr; }
+  .letter-projects button { flex-direction: row; align-items: center; gap: 14px; padding: 13px 14px; }
+  .letter-projects button > svg { position: static; margin-left: auto; }
+  .letter-projects small { margin-top: 1px; }
+  .letter footer { margin-top: 18px; }
+  .contact-lines { padding-inline: 12px 3px; }
+  .contact-lines dt { flex-basis: 52px; }
+  .contact-lines dd { font-size: 14px; }
+  .channels { grid-template-columns: 1fr 1fr; }
+  .address .btn { padding-inline: 11px; }
+}
+@container app (max-width: 360px) {
+  .address .letter-heading { flex-wrap: wrap; }
+  .address .letter-heading .btn { margin: auto 0; }
+  .about-system dl > div { align-items: start; flex-direction: column; gap: 5px; text-align: left; }
+}
